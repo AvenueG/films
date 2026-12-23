@@ -29,14 +29,22 @@ nav{display:flex;gap:26px}#error{padding:8px 0;font-size:14px}#error a{text-deco
 <section id="set"><div class="tag">BEHIND THE SCENES</div><h3>《饭气攻心》片场</h3><div class="stills"><img loading="lazy" src="set.jpg" alt="片场的导演与摄影组"><img loading="lazy" src="table.jpg" alt="父子在餐桌两侧的走位"><img loading="lazy" src="camera.jpg" alt="摄制组在餐厅内布置镜头"><img loading="lazy" src="reflection.jpg" alt="《饭气攻心》成片画面"></div></section></main>
 <footer>FRED LIAO　 /　 FILMS<a href="#">回到顶部 ↑</a></footer>
 <dialog aria-labelledby="title"><div class="row"><strong id="title"></strong><button id="close">关闭　✕</button></div><video controls playsinline></video><div id="error" role="status"></div></dialog>
-<script>
+<script src="hls.js"></script><script>
+let player;
 const d=document.querySelector('dialog'),v=document.querySelector('video'),err=document.querySelector('#error');
 const names={dinner:'饭气攻心',day:'Daybreak',flood:'从前有场大洪水',journey:'Journey to Transformation'};
 document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{
 const id=b.dataset.id,clip=b.hasAttribute('data-clip'),url=id+(clip?'':'-full')+'.mp4';
 document.querySelector('#title').textContent=names[id]+(clip?' · 选段':' · 全片');
-v.poster=id+'.jpg';d.showModal();err.innerHTML='<a href="'+url+'">单独打开视频 ↗</a>';
-v.src=url;v.play().catch(()=>{});
+v.onwaiting=()=>{v.setAttribute('aria-busy','true')};v.onplaying=()=>v.removeAttribute('aria-busy');
+v.poster=id+'.jpg';d.showModal();err.innerHTML='<a href="'+url+'">备用播放 · 直接打开 MP4 ↗</a>';
+const playlist=url.replace('.mp4','.m3u8');
+const start=()=>v.play().catch(()=>{});
+const fallback=()=>{player?.destroy();player=null;v.onerror=null;v.src=url;start()};
+if(v.canPlayType('application/vnd.apple.mpegurl')){v.onerror=fallback;v.src=playlist;start()}
+else if(window.Hls&&Hls.isSupported()){
+player=new Hls({maxBufferLength:16,enableWorker:false});player.on(Hls.Events.ERROR,(_,e)=>{if(e.fatal)fallback()});player.loadSource(playlist);player.attachMedia(v);start();
+}else fallback();
 });
-document.querySelector('#close').onclick=()=>d.close();d.onclose=()=>{v.pause();v.removeAttribute('src');v.load()};
+document.querySelector('#close').onclick=()=>d.close();d.onclose=()=>{v.onerror=null;player?.destroy();player=null;v.pause();v.removeAttribute('src');v.load()};
 </script></html>

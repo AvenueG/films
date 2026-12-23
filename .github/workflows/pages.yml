@@ -23,6 +23,17 @@ jobs:
           done
           cd site
           sha256sum --check ../checksums.txt
+      - name: Prepare mobile playback
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund @ffmpeg-installer/linux-x64@4.1.0
+          cp hls.js hls-license.txt site/
+          cd site
+          for file in *.mp4; do
+            n="${file%.mp4}"
+            ../node_modules/@ffmpeg-installer/linux-x64/ffmpeg -nostdin -v error -i "$file" -c copy -f hls -hls_time 3 -hls_playlist_type vod -hls_segment_type fmp4 -hls_fmp4_init_filename "$n-init.mp4" -hls_segment_filename "$n-part%03d.m4s" "$n.m3u8"
+            grep -q EXT-X-ENDLIST "$n.m3u8"
+            test -s "$n-part000.m4s"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

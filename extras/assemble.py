@@ -1,32 +1,48 @@
 """Build public project pages alongside the film editor's unchanged source."""
 from pathlib import Path
-import base64
 import re
 import shutil
 import sys
 
 root = Path(__file__).parent
 output = Path(sys.argv[1])
-for name in ('booktalk','hommies'):
+for name in ('reading', 'source', 'delivery'):
+    shutil.copyfile(root / (name+'.webp'), output / (name+'.webp'))
+# Keep previously shared addresses useful without publishing either simulator.
+for name in ('booktalk', 'hommies'):
     folder = output / name
     folder.mkdir(exist_ok=True)
-    shutil.copyfile(root / (name+'.html'),folder/'index.html')
-    shutil.copyfile(root/'demo.css',folder/'demo.css')
-player=output/'booktalk'/'index.html'
-clips=['data:audio/mpeg;base64,'+base64.b64encode((root/'audio'/f'{n}.mp3').read_bytes()).decode() for n in range(4)]
-script=(root/'audio'/'cues.js').read_text()+'const clips='+repr(clips)+';'
-player.write_text(player.read_text().replace('<script src="cues.js"></script>', '<script>'+script+'</script>'))
-shutil.copyfile(root/'resume.pdf',output/'resume.pdf')
+    (folder/'index.html').write_text(
+        f'<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
+        f'<meta http-equiv="refresh" content="0;url=../#{name}">'
+        f'<title>项目案例</title><a href="../#{name}">查看项目案例</a></html>',
+        encoding='utf-8')
+shutil.copyfile(root/'public-cv.pdf',output/'resume.pdf')
 home = output/'index.html'
 page = home.read_text(encoding='utf-8')
 if 'id="career"' in page:
     sys.exit(0)
-cards = '''<article><div class="tag">AI 阅读工具</div><h3>BookTalk</h3>
-<p class="story">厚书翻不开，我就先听一段。BookTalk 把章节变成双人播客。听到好奇的地方，可以打断主持人，听完回答再接着听。</p>
-<div class="actions"><a class="play" href="booktalk/">听一段，插一句</a><a class="excerpt" href="https://github.com/AvenueG/booktalk">源码 ↗</a></div></article>
-<article><div class="tag">租房服务工具</div><h3>Hommies</h3>
-<p class="story">我把选房流程拆成筛选规则。工具先排除隔板间和失效链接，再生成英文清单，请中介核实房态和卫浴安排。</p>
-<div class="actions"><a class="play" href="hommies/">用模拟房源试选</a></div></article>'''
+cards = '''<article id="booktalk" class="case"><div class="tag">BOOKTALK　 /　 个人阅读工具</div>
+<h3>BookTalk</h3><div class="meta">产品设计与 AI 辅助开发 · 2026 年 10 月起</div>
+<h4>听到感兴趣的地方，能不能插一句？</h4>
+<p>读《埃隆·马斯克传》时，我喜欢先从一个感兴趣的问题入手。我让两位 AI 主播聊起书里的章节。听到感兴趣的地方，我可以用语音打断，听完回答再接着听。切回文字对话，还能围绕同一段原文继续追问。</p>
+<h4>回答里的细节，书里怎么写？</h4>
+<p>最初，点回答里的引用编号没有反应。我把核对原文分成两步。点编号就能在对话里预览原句，想读前后文时，再从来源跳到对应章节。</p>
+<figure><a href="source.webp"><img loading="lazy" src="source.webp" alt="BookTalk 对话中的编号和原文预览弹窗"></a><figcaption>我的阅读记录 · 点引用编号 [2] 后的原文预览</figcaption></figure>
+<details><summary>查看手电筒模式的前后对比</summary><p>为了聚焦当前行，我让光带跟着指针移动，压暗周围的文字。这个模式目前只做过个人试用。</p>
+<figure><a href="reading.webp"><img loading="lazy" src="reading.webp" alt="左侧普通阅读，右侧光带聚焦当前行"></a><figcaption>左为普通阅读，右为手电筒模式</figcaption></figure></details>
+<a class="excerpt" href="https://github.com/AvenueG/booktalk">查看 BookTalk 源码 ↗</a></article>
+<article id="hommies" class="case"><div class="tag">HOMMIES　 /　 新加坡租房服务</div>
+<h3>Hommies</h3><div class="meta">联合创始人 · 业务规则梳理与 AI 辅助开发</div>
+<h4>一张卫浴照片，能证明租客可以独用吗？</h4>
+<p>工具曾把卫浴照片的说明写错。照片能看出装修，却看不出几个人共用。我要求工具支持逐张改写图注，再请持牌中介确认卫浴安排。</p>
+<h4>从逐套找图到批量整理资料</h4>
+<p>我逐项核对了 9 条选房规则。工具先排除隔板间、租期不足三个月的房源和失效链接，再按发送记录去重。中介核实房态后，我逐张检查照片和说明。</p>
+<figure><a href="delivery.webp"><img loading="lazy" src="delivery.webp" alt="Twin VEW 租客资料的四个页面"></a><figcaption>Twin VEW 交付样本 · 租金与面积、房间照片、通勤、租期与流程</figcaption></figure>
+<h4>交付后发生了什么？</h4><p>截至 2026 年 12 月，我已发出 7 份四页 PDF 和配套手机长图。该批有 3 位客户看房，尚未成交。团队此前的 10 单成交发生在工具投入使用前。</p></article>'''
+page=page.replace('<h2>产品项目</h2>', '<h2>项目案例</h2>')
+page=page.replace('2022 Makizhmithran 国际电影节 · 最佳学生短片</div>', '2022 Makizhmithran 国际电影节 · 最佳学生短片奖</div><div class="award">ATX Short Film Showcase · 荣誉表彰（Honorable Mention）</div>',1)
+page=page.replace('新加坡国立大学的创业硕士生谈起','受新加坡国立大学授课教授邀请，我执导了这部英文课程纪实短片。创业硕士生谈起',1)
 anchor = '<section id="set">'
 if 'id="products"' in page:
     # Preserve the separate Tonos card and its player when added by the film editor.
@@ -34,18 +50,18 @@ if 'id="products"' in page:
     assert n == 1, 'Review changed product layout'
 else:
     assert anchor in page
-    page=page.replace(anchor,'<section id="products"><h2>产品演示</h2><div class="grid">'+cards+'</div></section>'+anchor,1)
+    page=page.replace(anchor,'<section id="products"><h2>项目案例</h2><div class="grid">'+cards+'</div></section>'+anchor,1)
     page=page.replace('<a href="#set">幕后</a>','<a href="#products">产品</a><a href="#set">幕后</a>',1)
 career='''<section id="career"><h2>商业项目</h2><div class="grid">
 <article><div class="tag">HOMMIES　 /　 联合创始人</div><h3>让新生从校名开始找房</h3>
-<p class="story">新生知道学校在哪，却叫不出附近小区的名字。我按 NUS、NTU 两个校区写小区测评。两人团队没投广告，成交 10 单，我都跟进到签约。其中 7 单来自小红书，3 单来自学生会渠道。</p>
-<p class="meta">选房工具在这批成交后开发，已用于交付 7 份房源资料。</p></article>
+<p class="story">新生熟悉校名，却未必知道附近有哪些小区。我按 NUS、NTU 两个校区写小区测评。两人团队没投广告，成交 10 单，我都跟进到签约。其中 7 单来自小红书，3 单来自学生会渠道。</p>
+<p class="story">一位学生晚间看房时，因小区活动声放弃了原来的选择。我建议他找作息相近的室友合租。我们把居住密度和夜间噪音纳入筛选，最终他们签下一套两房两卫的公寓，整套月租 S$4,500。</p></article>
 <article><div class="tag">轻丛科技　 /　 抖音短视频编导</div><h3>汽车贴膜品牌和创始人账号</h3>
 <p class="story">我负责两个账号的选题、出镜、拍摄和剪辑，每周制作 3 条视频。我根据完播率和互动表现给出投放建议，由创始人决定是否投放。</p>
 <p class="meta">任职期间，主号粉丝从 3,000 增至 21,000，含付费推广。</p></article></div></section>
 <section id="about"><div class="tag">关于我　 /　 FRED LIAO</div><h3>廖梓宏</h3>
-<p class="story">我在北师香港浸会大学读影视学，后来在新加坡国立大学读风险创业硕士。我执导过四部短片，也做过品牌短视频和留学生租房服务。现在我用 AI 辅助开发，把自己在阅读和工作中反复遇到的问题做成工具。</p>
+<p class="story">我在北师香港浸会大学取得影视学学士学位，获一等荣誉。后来，我在新加坡国立大学攻读风险创业理学硕士。我执导过四部短片，也做过品牌短视频和留学生租房服务。现在我用 AI 辅助开发，把自己在阅读和工作中反复遇到的问题做成工具。</p>
 <div class="actions"><a class="excerpt" href="resume.pdf" download="廖梓宏-公开简历.pdf">下载公开简历 PDF ↓</a></div></section>'''
 page=page.replace(anchor,career+anchor,1).replace('</nav>','<a href="#about">关于</a></nav>',1)
-page=page.replace('</style>','</style><style>nav{gap:clamp(9px,3vw,24px)}@media(max-width:440px){nav{font-size:13px}header small{display:none}}#products .actions a.play{display:inline-block;font-size:15px}#career h3{font-size:clamp(21px,2.3vw,32px)}</style>',1)
+page=page.replace('</style>','</style><style>.case{scroll-margin-top:70px;line-height:1.8;color:#ddd8cf}.case h4{font-size:19px;color:#fff7ec;margin:26px 0 6px}.case p{margin:0 0 16px}.case figure{margin:20px 0}.case img{width:100%;display:block;border-radius:6px}.case figcaption{font-size:13px;color:#c3bdb4;margin-top:8px}.case details{margin:20px 0;border-block:1px solid #444}.case summary{padding:12px 0;cursor:pointer;color:#ffb699}#booktalk>figure img{max-width:420px}nav{gap:clamp(9px,3vw,24px)}@media(max-width:440px){nav{font-size:13px}header small{display:none}}#products .actions a.play{display:inline-block;font-size:15px}#career h3{font-size:clamp(21px,2.3vw,32px)}</style>',1)
 home.write_text(page,encoding='utf-8')

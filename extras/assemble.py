@@ -1,75 +1,51 @@
-"""Add the static reading demo to the published copy, preserving the film editor's source."""
+"""Build public project pages alongside the film editor's unchanged source."""
 from pathlib import Path
-from html import escape
+import base64
 import re
+import shutil
 import sys
 
+root = Path(__file__).parent
 output = Path(sys.argv[1])
-home = output / "index.html"
-page = home.read_text(encoding="utf-8")
-reader = Path(__file__).with_name("booktalk.html").read_text(encoding="utf-8")
-folder = output / "booktalk"
-folder.mkdir(exist_ok=True)
-(folder / "index.html").write_text(reader, encoding="utf-8")
-
-# A version of the home page with an embedded demo already has its own button.
-if 'id="bt-reader-demo"' in page or 'id="bt-launch"' in page:
-    print("Keeping existing BookTalk demo")
+for name in ('booktalk','hommies'):
+    folder = output / name
+    folder.mkdir(exist_ok=True)
+    shutil.copyfile(root / (name+'.html'),folder/'index.html')
+    shutil.copyfile(root/'demo.css',folder/'demo.css')
+player=output/'booktalk'/'index.html'
+clips=['data:audio/mpeg;base64,'+base64.b64encode((root/'audio'/f'{n}.mp3').read_bytes()).decode() for n in range(4)]
+script=(root/'audio'/'cues.js').read_text()+'const clips='+repr(clips)+';'
+player.write_text(player.read_text().replace('<script src="cues.js"></script>', '<script>'+script+'</script>'))
+shutil.copyfile(root/'resume.pdf',output/'resume.pdf')
+home = output/'index.html'
+page = home.read_text(encoding='utf-8')
+if 'id="career"' in page:
     sys.exit(0)
-
-repo = "https://github.com/AvenueG/booktalk"
-if repo.lower() not in page.lower():
-    if '<section id="set">' not in page or 'id="products"' in page or 'BookTalk' in page:
-        print("Custom layout detected, retaining home page and publishing standalone demo")
-        sys.exit(0)
-    section = '''<section id="products"><div class="tag">产品项目　 /　 PRODUCT</div>
-<article class="reader-card"><div><h2>BookTalk</h2><div class="meta">个人阅读工具　 /　 产品设计与 AI 辅助开发</div>
-<p class="story">读到 AI 的回答，想核对书里究竟怎么说？点引用编号看原句，再从来源跳回章节，读一读前后文。</p>
-<div class="actions"><a class="excerpt" href="https://github.com/AvenueG/booktalk" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a></div></div>
-<div class="sample" aria-label="《散场之后》虚构样文"><small>散场之后　 /　 问答示例</small>
-<p>父亲为什么不直接开大灯？</p>
-<div>父亲留的字说明，他想让老人先看清票上的字。 <button type="button" id="sample-cite" aria-label="预览样文引用 2">[2]</button></div>
-<blockquote id="sample-quote" hidden>“每周四最后一场，等她看清票上的字，再开大灯。”<br>—— 第三章 · 拆灯的早晨</blockquote></div></article></section>'''
-    page = page.replace('<section id="set">', section+'<section id="set">',1)
-    page = page.replace('<a href="#set">幕后</a>', '<a href="#products">产品</a><a href="#set">幕后</a>',1)
-
-pattern = r"""<a\b[^>]*href=["']https://github\.com/AvenueG/booktalk/?["'][^>]*>"""
-match = re.search(pattern, page, re.I)
-if not match:
-    print("No matching repository link, keeping the existing layout")
-    sys.exit(0)
-trigger = '<button type="button" class="play" id="bt-launch">体验引用问答</button>'
-page = page[:match.start()] + trigger + match.group().replace('class="play"','class="excerpt"') + page[match.end():]
-addition = """
-<style>
-.reader-card{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;margin-top:20px}
-.reader-card h2{font:44px Georgia;margin-bottom:10px}
-.sample{border-radius:5px;background:#f7f4ed;color:#252722;padding:clamp(20px,3vw,38px);line-height:1.7}
-.sample small{color:#73644a}.sample p{font-size:clamp(18px,1.6vw,26px);font-weight:bold}
-#sample-cite{color:#085fa8;padding:6px 9px;background:#e4ecf6;border-radius:5px}
-#sample-quote{font-size:14px;margin:12px 0 0;border-left:2px solid #c8ad7e;padding-left:14px}
-#bt-reader-demo{padding:0;background:#fff;color:#142236;max-width:98vw;width:min(1200px,98vw);border-radius:12px;max-height:96dvh}
-#bt-reader-demo form{display:flex;align-items:center;justify-content:space-between;padding:4px 16px;font:14px system-ui;border-bottom:1px solid #eee}
-#bt-reader-demo button{color:#075eb9;min-height:40px}
-#bt-reader-demo iframe{display:block;width:100%;height:80vh;height:calc(92dvh - 50px);border:none}
-#products .actions{flex-wrap:wrap;gap:15px}#products a{font-size:14px}
-@media(max-width:760px){.reader-card{grid-template-columns:1fr;gap:24px}.reader-card h2{font-size:34px}}
-</style>
-<dialog id="bt-reader-demo" aria-label="BookTalk 预设互动演示"><form method="dialog"><strong>引用问答演示</strong><button>关闭 ✕</button></form>
-<iframe loading="lazy" title="BookTalk 阅读问答" srcdoc="READER_HTML"></iframe></dialog>
-<script>
-document.getElementById('bt-launch').onclick=()=>document.getElementById('bt-reader-demo').showModal();
-const sampleCite=document.getElementById('sample-cite');
-if(sampleCite){
- sampleCite.setAttribute('aria-expanded','false');
- sampleCite.onclick=()=>{const quote=document.getElementById('sample-quote');quote.hidden=!quote.hidden;sampleCite.setAttribute('aria-expanded',String(!quote.hidden))};
-}
-</script>
-""".replace("READER_HTML",escape(reader,quote=True))
-end = "</body>" if "</body>" in page else "</html>"
-if page.count(end)!=1:
-    raise ValueError("Unexpected document boundary")
-page = page.replace(end,addition+end)
-if page.count('id="bt-launch"')!=1:
-    raise ValueError("Duplicate reader controls")
-home.write_text(page,encoding="utf-8")
+cards = '''<article><div class="tag">AI 阅读工具</div><h3>BookTalk</h3>
+<p class="story">厚书翻不开，我就先听一段。BookTalk 把章节变成双人播客。听到好奇的地方，可以打断主持人，听完回答再接着听。</p>
+<div class="actions"><a class="play" href="booktalk/">听一段，插一句</a><a class="excerpt" href="https://github.com/AvenueG/booktalk">源码 ↗</a></div></article>
+<article><div class="tag">租房服务工具</div><h3>Hommies</h3>
+<p class="story">我把选房流程拆成筛选规则。工具先排除隔板间和失效链接，再生成英文清单，请中介核实房态和卫浴安排。</p>
+<div class="actions"><a class="play" href="hommies/">用模拟房源试选</a></div></article>'''
+anchor = '<section id="set">'
+if 'id="products"' in page:
+    # Preserve the separate Tonos card and its player when added by the film editor.
+    page,n = re.subn(r'<article[^>]*>(?:(?!</article>).)*?<h3>BookTalk</h3>.*?</article>',lambda _:cards,page,count=1,flags=re.S)
+    assert n == 1, 'Review changed product layout'
+else:
+    assert anchor in page
+    page=page.replace(anchor,'<section id="products"><h2>产品演示</h2><div class="grid">'+cards+'</div></section>'+anchor,1)
+    page=page.replace('<a href="#set">幕后</a>','<a href="#products">产品</a><a href="#set">幕后</a>',1)
+career='''<section id="career"><h2>商业项目</h2><div class="grid">
+<article><div class="tag">HOMMIES　 /　 联合创始人</div><h3>让新生从校名开始找房</h3>
+<p class="story">新生知道学校在哪，却叫不出附近小区的名字。我按 NUS、NTU 两个校区写小区测评。两人团队没投广告，成交 10 单，我都跟进到签约。其中 7 单来自小红书，3 单来自学生会渠道。</p>
+<p class="meta">选房工具在这批成交后开发，已用于交付 7 份房源资料。</p></article>
+<article><div class="tag">轻丛科技　 /　 抖音短视频编导</div><h3>汽车贴膜品牌和创始人账号</h3>
+<p class="story">我负责两个账号的选题、出镜、拍摄和剪辑，每周制作 3 条视频。我根据完播率和互动表现给出投放建议，由创始人决定是否投放。</p>
+<p class="meta">任职期间，主号粉丝从 3,000 增至 21,000，含付费推广。</p></article></div></section>
+<section id="about"><div class="tag">关于我　 /　 FRED LIAO</div><h3>廖梓宏</h3>
+<p class="story">我在北师香港浸会大学读影视学，后来在新加坡国立大学读风险创业硕士。我执导过四部短片，也做过品牌短视频和留学生租房服务。现在我用 AI 辅助开发，把自己在阅读和工作中反复遇到的问题做成工具。</p>
+<div class="actions"><a class="excerpt" href="resume.pdf" download="廖梓宏-公开简历.pdf">下载公开简历 PDF ↓</a></div></section>'''
+page=page.replace(anchor,career+anchor,1).replace('</nav>','<a href="#about">关于</a></nav>',1)
+page=page.replace('</style>','</style><style>nav{gap:clamp(9px,3vw,24px)}@media(max-width:440px){nav{font-size:13px}header small{display:none}}#products .actions a.play{display:inline-block;font-size:15px}#career h3{font-size:clamp(21px,2.3vw,32px)}</style>',1)
+home.write_text(page,encoding='utf-8')

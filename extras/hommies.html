@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hommies · 选房演示</title><link rel="stylesheet" href="demo.css">
+<main><header><strong>Hommies</strong><a href="../#products">返回作品集</a></header>
+<h1>哪些房源值得联系中介？</h1>
+<p><b>模拟演示 · 先拖动月租上限。</b><br>选中一套房，就能生成英文核实清单。</p>
+<b>8 条虚构房源 · 仅展示部分筛选规则</b>
+<section><div class="row"><label>租房类型<select><option>单间</option><option>整租</option></select></label><label>月租上限 (S$)<output></output></label></div>
+<input type="range" aria-label="月租上限" min="1000" max="5000" step="100" value="1800"></section>
+<h2 aria-live="polite"></h2><div id="list"></div>
+<details><summary></summary><ul></ul></details>
+<section id="check" hidden><b>发给持牌中介核实</b><pre></pre><a download="Hommies.txt">下载英文清单</a></section>
+<footer>照片无法证明卫浴是否独用。实际服务中，我会等中介确认后，再核对图注和租客资料。</footer></main>
+<script>
+const $=s=>document.querySelector(s),rent=$('input'),type=$('select');
+const rows=[['A',1600,0,true],['B',1300,0,false],['C',1200,0,true,'隔板间'],['D',1100,0,true,'租期只有两个月'],['E',1400,0,true,'链接失效'],['F',1500,0,true,'此前已发送'],['G',4200,1,true],['H',3700,1,false]];
+function render(){
+ $('output').textContent=rent.value;$('#list').replaceChildren();$('ul').replaceChildren();$('#check').hidden=true;
+ let count=0;
+ for(const [id,price,kind,full,reason] of [...rows].sort((a,b)=>b[3]-a[3]||a[1]-b[1])){
+ const why=reason||(kind!==type.selectedIndex?'租房类型不符':price>+rent.value?'超预算':'');
+ const el=document.createElement(why?'li':'button');
+ el.textContent=id+' · S$'+price+'　'+(why||(full?'家具齐全':'需添家具'));
+ if(why){$('ul').append(el);continue}
+ count++;el.className='question';el.onclick=()=>{
+ document.querySelectorAll('.question').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));
+ const msg='Hi, could you confirm whether '+(kind?'unit ':'room ')+id+' is available at S$'+price+' per month? What is the earliest move-in date and minimum lease? Which furnishings are included? '+(kind?'How many bathrooms are there?':'Is the bathroom private or shared?');
+ $('pre').textContent=msg;$('#check a').href='data:text/plain;charset=utf-8,'+encodeURIComponent(msg);$('#check').hidden=false;$('#check').scrollIntoView({block:'nearest'})
+ };$('#list').append(el)
+ }
+ $('h2').textContent=count?'可选 '+count+' 套 · 家具齐全的排在前面':'没有匹配房源，请提高预算';
+ $('summary').textContent='查看其余 '+(rows.length-count)+' 套的排除原因'
+}
+type.onchange=()=>{rent.value=type.selectedIndex?4500:1800;render()};rent.oninput=render;render()
+</script></html>

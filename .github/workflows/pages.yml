@@ -23,6 +23,8 @@ jobs:
           done
           cd site
           sha256sum --check ../checksums.txt
+      - name: Include the BookTalk reading demo
+        run: python3 extras/assemble.py site
       - name: Prepare mobile playback
         run: |
           npm install --no-save --ignore-scripts --no-audit --no-fund @ffmpeg-installer/linux-x64@4.1.0

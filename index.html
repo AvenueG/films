@@ -22,22 +22,38 @@ section+section{border-top:1px solid #343431}
 nav{display:flex;gap:26px}#error{padding:8px 0;font-size:14px}#error a{text-decoration:underline}
 @media(max-width:680px){.hero{min-height:66svh;background-position:61% center;padding-top:180px;background-image:linear-gradient(0deg,#080907ee,transparent 90%),url(dinner.jpg)}.lede{font-size:14px}.details{display:block}.actions{gap:16px}.actions .play{padding:13px 16px}.actions button{font-size:13px}.stills{grid-template-columns:1fr}section{padding-bottom:38px}nav{gap:15px}header a{font-size:13px}header small{display:none}.grid{gap:36px}}
 </style>
-<header><div><b>廖梓宏</b><small>FRED LIAO</small></div><nav><a href="#films">作品</a><a href="#set">幕后</a></nav></header>
+<header><div><b>廖梓宏</b><small>FRED LIAO</small></div><nav><a href="#films">作品</a><a href="#products">产品</a><a href="#set">幕后</a></nav></header>
 <main><div class="hero"><div><div class="tag">导演作品选　 /　 SELECTED FILMS</div><h1>饭气攻心</h1><div class="meta">编剧、导演、剪辑、调色</div><p class="lede">儿子在父亲的压制下忍了多年。这次回家，他从书包里拿出一盒果汁猪扒，打算用这道菜报复父亲。</p><div class="actions"><button class="play" data-id="dinner" aria-label="播放《饭气攻心》全片">▶　全片 13:11</button><button class="excerpt" data-id="dinner" data-clip aria-label="播放《饭气攻心》精选片段">看选段　02:01</button></div></div></div>
 <div class="details"><span>廖梓宏　 /　 导演</span><span>三部剧情短片 · 一部英文纪实短片</span></div>
 <section id="films"><h2>剧情短片</h2><div class="grid"><article><button class="still" data-id="day" aria-label="播放《Daybreak》全片"><img src="day.jpg" alt=""><i>▶</i></button><div><h3>Daybreak</h3><div class="meta">编剧、导演、剪辑、调色</div><p class="story">一向沉默的儿子终于发了火。习惯了说一不二的父亲，感到自己的权威受到了挑战。</p><div class="award">2022 Makizhmithran 国际电影节 · 最佳学生短片</div><div class="actions"><button class="play" data-id="day" aria-label="播放《Daybreak》全片">▶　全片 05:34</button><button class="excerpt" data-id="day" data-clip aria-label="播放《Daybreak》精选片段">看选段　00:50</button></div></div></article><article><button class="still" data-id="flood" aria-label="播放《从前有场大洪水》全片"><img src="flood.jpg" alt=""><i>▶</i></button><div><h3>从前有场大洪水</h3><div class="meta">编剧、导演、摄影、剪辑</div><p class="story">失去神力后，上帝决定做个无忧无虑的普通人。为了救和他成为朋友的小女孩，他决定冒着生命危险找回神力。</p><div class="actions"><button class="play" data-id="flood" aria-label="播放《从前有场大洪水》全片">▶　全片 13:35</button><button class="excerpt" data-id="flood" data-clip aria-label="播放《从前有场大洪水》精选片段">看选段　01:23</button></div></div></article></div></section><section><h2>纪实短片</h2><div class="doc"><article><button class="still" data-id="journey" aria-label="播放《Journey to Transformation》全片"><img src="journey.jpg" alt=""><i>▶</i></button><div><h3>Journey to Transformation</h3><div class="meta">英文纪实短片 · 导演、制作</div><p class="story">新加坡国立大学的创业硕士生谈起自己对公开演讲的担忧。影片穿插英文访谈、课堂练习和路演现场。</p><div class="actions"><button class="play" data-id="journey" aria-label="播放《Journey to Transformation》全片">▶　全片 11:58</button><button class="excerpt" data-id="journey" data-clip aria-label="播放《Journey to Transformation》精选片段">看选段　00:53</button></div></div></article></div></section>
-<section id="set"><div class="tag">BEHIND THE SCENES</div><h3>《饭气攻心》片场</h3><div class="stills"><img loading="lazy" src="set.jpg" alt="片场的导演与摄影组"><img loading="lazy" src="table.jpg" alt="父子在餐桌两侧的走位"><img loading="lazy" src="camera.jpg" alt="摄制组在餐厅内布置镜头"><img loading="lazy" src="reflection.jpg" alt="《饭气攻心》成片画面"></div></section></main>
+<section id="products"><h2>产品项目</h2><div class="grid"><article><div class="tag">AI　 /　 个人阅读工具</div><h3>BookTalk</h3><div class="meta">产品设计 · AI 辅助开发</div><p class="story">读到 AI 的回答，想知道书里究竟怎么说？点引用编号预览原文，点来源回到对应章节继续读。</p><div class="actions"><a class="play" href="https://github.com/AvenueG/booktalk" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a></div></article></div></section><section id="set"><div class="tag">BEHIND THE SCENES</div><h3>《饭气攻心》片场</h3><div class="stills"><img loading="lazy" src="set.jpg" alt="片场的导演与摄影组"><img loading="lazy" src="table.jpg" alt="父子在餐桌两侧的走位"><img loading="lazy" src="camera.jpg" alt="摄制组在餐厅内布置镜头"><img loading="lazy" src="reflection.jpg" alt="《饭气攻心》成片画面"></div></section></main>
 <footer>FRED LIAO　 /　 FILMS<a href="#">回到顶部 ↑</a></footer>
 <dialog aria-labelledby="title"><div class="row"><strong id="title"></strong><button id="close">关闭　✕</button></div><video controls playsinline></video><div id="error" role="status"></div></dialog>
 <script src="hls.js"></script><script>
 let player;
+const domesticIds={"dinner": {"full": "BV1FoUXzREGT", "clip": ""}, "day": {"full": "BV17wU9zHEyi", "clip": ""}, "flood": {"full": "BV1ZFU9zQEDd", "clip": ""}, "journey": {"full": "BV1pXUXztEk5", "clip": ""}, "tonos": {"full": ""}};
+const frame=document.createElement('iframe');
+frame.allow='autoplay; fullscreen; picture-in-picture';
+frame.allowFullscreen=true;
+frame.style.cssText='width:100%;height:auto;aspect-ratio:16/9;border:0;max-height:72svh;display:none';
 const d=document.querySelector('dialog'),v=document.querySelector('video'),err=document.querySelector('#error');
-const names={dinner:'饭气攻心',day:'Daybreak',flood:'从前有场大洪水',journey:'Journey to Transformation'};
+const names={tonos:'Soothee Buddy',dinner:'饭气攻心',day:'Daybreak',flood:'从前有场大洪水',journey:'Journey to Transformation'};
 document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{
 const id=b.dataset.id,clip=b.hasAttribute('data-clip'),url=id+(clip?'':'-full')+'.mp4';
-document.querySelector('#title').textContent=names[id]+(clip?' · 选段':' · 全片');
+document.querySelector('#title').textContent=names[id]+(id==='tonos'?' · 英文路演':clip?' · 选段':' · 全片');
 v.onwaiting=()=>{v.setAttribute('aria-busy','true')};v.onplaying=()=>v.removeAttribute('aria-busy');
-v.poster=id+'.jpg';d.showModal();err.innerHTML='<a href="'+url+'">备用播放 · 直接打开 MP4 ↗</a>';
+if(id==='tonos')v.removeAttribute('poster');else v.poster=id+'.jpg';d.showModal();
+const bv=domesticIds[id][clip?'clip':'full'];
+if(bv){
+ v.style.display='none';v.after(frame);
+ frame.title=names[id]+(clip?' · 选段':' · 全片');
+ frame.style.display='block';
+ frame.src='https://player.bilibili.com/player.html?bvid='+bv+'&page=1&autoplay=0&danmaku=0';
+ err.innerHTML='<a target="_blank" rel="noopener noreferrer" href="https://www.bilibili.com/video/'+bv+'/">在 B 站打开 ↗</a>'+(id==='tonos'?'':'　<a href="'+url+'">备用 MP4 ↗</a>');
+ return;
+}
+v.style.display='block';
+err.innerHTML='<a href="'+url+'">备用播放 · 直接打开 MP4 ↗</a>';
 const playlist=url.replace('.mp4','.m3u8');
 const start=()=>v.play().catch(()=>{});
 const fallback=()=>{player?.destroy();player=null;v.onerror=null;v.src=url;start()};
@@ -46,5 +62,5 @@ else if(window.Hls&&Hls.isSupported()){
 player=new Hls({maxBufferLength:16,enableWorker:false});player.on(Hls.Events.ERROR,(_,e)=>{if(e.fatal)fallback()});player.loadSource(playlist);player.attachMedia(v);start();
 }else fallback();
 });
-document.querySelector('#close').onclick=()=>d.close();d.onclose=()=>{v.onerror=null;player?.destroy();player=null;v.pause();v.removeAttribute('src');v.load()};
+document.querySelector('#close').onclick=()=>d.close();d.onclose=()=>{frame.remove();frame.removeAttribute('src');v.style.display='block';v.onerror=null;player?.destroy();player=null;v.pause();v.removeAttribute('src');v.load()};
 </script></html>

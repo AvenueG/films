@@ -65,6 +65,7 @@ career='''<section id="career"><h2>商业项目</h2><div class="grid">
 <div class="actions"><button class="play" data-id="chc" aria-label="播放牛车水原貌馆宣传片">▶　播放宣传片</button></div></article></div></section>
 <section id="about"><div class="tag">关于我　 /　 FRED LIAO</div><h3>廖梓宏</h3>
 <p class="story">我在北师香港浸会大学取得影视学学士学位，获一等荣誉。后来，我在新加坡国立大学攻读风险创业理学硕士。我执导过四部短片，也做过品牌短视频和留学生租房服务。现在我用 AI 辅助开发，把自己在阅读和工作中反复遇到的问题做成工具。</p>
+<p class="story" style="display:flex;flex-wrap:wrap;gap:8px 28px"><span>微信　<span style="user-select:all">drivemycat</span></span><span>邮箱　<a style="color:inherit;text-decoration:underline" href="mailto:fredzhliao@163.com">fredzhliao@163.com</a></span></p>
 <div class="actions"><a class="excerpt" href="resume.pdf" download="廖梓宏-公开简历.pdf">下载公开简历 PDF ↓</a></div></section>'''
 page=page.replace(anchor,career+anchor,1).replace('</nav>','<a href="#about">关于</a></nav>',1)
 page=page.replace('</style>','</style><style>.case{scroll-margin-top:70px;line-height:1.8;color:#ddd8cf}.case h4{font-size:19px;color:#fff7ec;margin:26px 0 6px}.case p{margin:0 0 16px}.case figure{margin:20px 0}.case img{width:100%;display:block;border-radius:6px}.case figcaption{font-size:13px;color:#c3bdb4;margin-top:8px}.case details{margin:20px 0;border-block:1px solid #444}.case summary{padding:12px 0;cursor:pointer;color:#ffb699}#booktalk>figure img{max-width:420px}nav{gap:clamp(9px,3vw,24px)}@media(max-width:440px){nav{font-size:13px}header small{display:none}}#products .actions a.play{display:inline-block;font-size:15px}#career h3{font-size:clamp(21px,2.3vw,32px)}</style>',1)

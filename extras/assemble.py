@@ -58,7 +58,11 @@ career='''<section id="career"><h2>商业项目</h2><div class="grid">
 <p class="story">一位学生晚间看房时，因小区活动声放弃了原来的选择。我建议他找作息相近的室友合租。我们把居住密度和夜间噪音纳入筛选，最终他们签下一套两房两卫的公寓，整套月租 S$4,500。</p></article>
 <article><div class="tag">轻丛科技　 /　 抖音短视频编导</div><h3>汽车贴膜品牌和创始人账号</h3>
 <p class="story">我负责两个账号的选题、出镜、拍摄和剪辑，每周制作 3 条视频。我根据完播率和互动表现给出投放建议，由创始人决定是否投放。</p>
-<p class="meta">任职期间，主号粉丝从 3,000 增至 21,000，含付费推广。</p></article></div></section>
+<p class="meta">任职期间，主号粉丝从 3,000 增至 21,000，含付费推广。</p></article>
+<article><div class="tag">牛车水原貌馆　 /　 宣传片</div><h3>牛车水原貌馆宣传片</h3>
+<div class="meta">拍摄</div>
+<p class="story">我在新加坡牛车水原貌馆工作期间，为馆方拍摄了这支宣传片。</p>
+<div class="actions"><button class="play" data-id="chc" aria-label="播放牛车水原貌馆宣传片">▶　播放宣传片</button></div></article></div></section>
 <section id="about"><div class="tag">关于我　 /　 FRED LIAO</div><h3>廖梓宏</h3>
 <p class="story">我在北师香港浸会大学取得影视学学士学位，获一等荣誉。后来，我在新加坡国立大学攻读风险创业理学硕士。我执导过四部短片，也做过品牌短视频和留学生租房服务。现在我用 AI 辅助开发，把自己在阅读和工作中反复遇到的问题做成工具。</p>
 <div class="actions"><a class="excerpt" href="resume.pdf" download="廖梓宏-公开简历.pdf">下载公开简历 PDF ↓</a></div></section>'''

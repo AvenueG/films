@@ -31,25 +31,26 @@ nav{display:flex;gap:26px}#error{padding:8px 0;font-size:14px}#error a{text-deco
 <dialog aria-labelledby="title"><div class="row"><strong id="title"></strong><button id="close">关闭　✕</button></div><video controls playsinline></video><div id="error" role="status"></div></dialog>
 <script src="hls.js"></script><script>
 let player;
-const domesticIds={"dinner": {"full": "BV1FoUXzREGT", "clip": "BV1n5UXzWEzY"}, "day": {"full": "BV17wU9zHEyi", "clip": "BV1H5UXzWEVb"}, "flood": {"full": "BV1ZFU9zQEDd", "clip": "BV1EEUXzDEGt"}, "journey": {"full": "BV1pXUXztEk5", "clip": "BV1J7UXzHEKo"}, "tonos": {"full": ""}};
+const domesticIds={"dinner": {"full": "BV1FoUXzREGT", "clip": "BV1n5UXzWEzY"}, "day": {"full": "BV17wU9zHEyi", "clip": "BV1ZwSxzrEL2"}, "flood": {"full": "BV1ZFU9zQEDd", "clip": "BV1owSxz6Ewo"}, "journey": {"full": "BV1pXUXztEk5", "clip": "BV1J7UXzHEKo"}, "tonos": {"full": ""}, "chc": {"full": "BV1vTSxzMEA9"}};
 const frame=document.createElement('iframe');
 frame.allow='autoplay; fullscreen; picture-in-picture';
 frame.allowFullscreen=true;
 frame.style.cssText='width:100%;height:auto;aspect-ratio:16/9;border:0;max-height:72svh;display:none';
 const d=document.querySelector('dialog'),v=document.querySelector('video'),err=document.querySelector('#error');
-const names={tonos:'Soothee Buddy',dinner:'饭气攻心',day:'Daybreak',flood:'从前有场大洪水',journey:'Journey to Transformation'};
+const names={tonos:'Soothee Buddy',dinner:'饭气攻心',day:'Daybreak',flood:'从前有场大洪水',journey:'Journey to Transformation',chc:'牛车水原貌馆宣传片'};
 document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{
 const id=b.dataset.id,clip=b.hasAttribute('data-clip'),url=id+(clip?'':'-full')+'.mp4';
-document.querySelector('#title').textContent=names[id]+(id==='tonos'?' · 英文路演':clip?' · 选段':' · 全片');
+const label=id==='tonos'?' · 英文路演':id==='chc'?' · 宣传片':clip?' · 选段':' · 全片';
+document.querySelector('#title').textContent=names[id]+label;
 v.onwaiting=()=>{v.setAttribute('aria-busy','true')};v.onplaying=()=>v.removeAttribute('aria-busy');
-if(id==='tonos')v.removeAttribute('poster');else v.poster=id+'.jpg';d.showModal();
+if(id==='tonos'||id==='chc')v.removeAttribute('poster');else v.poster=id+'.jpg';d.showModal();
 const bv=domesticIds[id][clip?'clip':'full'];
 if(bv){
  v.style.display='none';v.after(frame);
- frame.title=names[id]+(clip?' · 选段':' · 全片');
+ frame.title=names[id]+label;
  frame.style.display='block';
  frame.src='https://player.bilibili.com/player.html?bvid='+bv+'&page=1&autoplay=0&danmaku=0';
- err.innerHTML='<a target="_blank" rel="noopener noreferrer" href="https://www.bilibili.com/video/'+bv+'/">在 B 站打开 ↗</a>'+(id==='tonos'?'':'　<a href="'+url+'">备用 MP4 ↗</a>');
+ err.innerHTML='<a target="_blank" rel="noopener noreferrer" href="https://www.bilibili.com/video/'+bv+'/">在 B 站打开 ↗</a>'+(id==='tonos'||id==='chc'?'':'　<a href="'+url+'">备用 MP4 ↗</a>');
  return;
 }
 v.style.display='block';

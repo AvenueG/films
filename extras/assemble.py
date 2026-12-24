@@ -69,4 +69,40 @@ career='''<section id="career"><h2>商业项目</h2><div class="grid">
 <div class="actions"><a class="excerpt" href="resume.pdf" download="廖梓宏-公开简历.pdf">下载公开简历 PDF ↓</a></div></section>'''
 page=page.replace(anchor,career+anchor,1).replace('</nav>','<a href="#about">关于</a></nav>',1)
 page=page.replace('</style>','</style><style>.case{scroll-margin-top:70px;line-height:1.8;color:#ddd8cf}.case h4{font-size:19px;color:#fff7ec;margin:26px 0 6px}.case p{margin:0 0 16px}.case figure{margin:20px 0}.case img{width:100%;display:block;border-radius:6px}.case figcaption{font-size:13px;color:#c3bdb4;margin-top:8px}.case details{margin:20px 0;border-block:1px solid #444}.case summary{padding:12px 0;cursor:pointer;color:#ffb699}#booktalk>figure img{max-width:420px}nav{gap:clamp(9px,3vw,24px)}@media(max-width:440px){nav{font-size:13px}header small{display:none}}#products .actions a.play{display:inline-block;font-size:15px}#career h3{font-size:clamp(21px,2.3vw,32px)}</style>',1)
+# Use photographs from the project archive without changing film sources.
+shutil.copytree(root/'photos', output/'photos', dirs_exist_ok=True)
+
+def place(marker, replacement):
+    global page
+    assert page.count(marker)==1, marker
+    page=page.replace(marker,replacement,1)
+
+def photo(name, caption):
+    return (f'<figure class="field-photo"><a href="photos/{name}.webp">'
+            f'<img loading="lazy" src="photos/{name}.webp" alt="{caption}"></a>'
+            f'<figcaption>{caption}</figcaption></figure>')
+
+place('src="reflection.jpg" alt="《饭气攻心》成片画面"',
+      'src="photos/dinner-set.webp" alt="《饭气攻心》拍摄现场，导演与演员在餐桌旁"')
+for key, pictures in [
+    ('tonos', '<div class="field-pair">'+photo('crunchy','Crunchy Teeth · 走访合影')+
+              photo('tonos-final','Tonos · 课程结项汇报合影')+'</div>'),
+    ('chc', photo('heritage','新加坡牛车水原貌馆 · 团队合影')),
+    ('journey', photo('agile','Agile Venture Leadership · 课堂合影'))
+]:
+    marker='data-id="journey" data-clip' if key=='journey' else f'data-id="{key}" aria-label="播放'
+    assert page.count(marker)==1
+    pos=page.index('</article>', page.index(marker))
+    page=page[:pos]+pictures+page[pos:]
+place('</style><style>.case', '''</style><style>
+.field-photo{margin:24px 0 0;min-width:0}
+.field-photo a,.field-photo img{display:block;width:100%}
+.field-photo figcaption{margin-top:10px;color:#cbc5bc;font-size:14px;line-height:1.6}
+.field-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field-pair img{aspect-ratio:4/3;object-fit:contain;background:#171815}
+.doc .field-photo{grid-column:1/-1;margin:24px auto 0;max-width:860px}
+.field-photo:has(img[src*="heritage"]){max-width:420px}
+.stills img:last-child{object-position:center 20%}
+@media(max-width:680px){.field-pair{grid-template-columns:1fr;gap:0}.field-pair img{aspect-ratio:auto}.stills img:last-child{aspect-ratio:auto}}
+.case''')
 home.write_text(page,encoding='utf-8')
